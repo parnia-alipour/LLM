@@ -19,14 +19,14 @@ def load_data(noise=0.2, rare=(2, 4, 6), n_common=1000, n_rare=150, seed=0):
     tr_idx, val_idx = [], []
     for c in range(10):
         idx = rng.permutation(np.where(y.numpy() == c)[0])
-        val_idx += list(idx[:200])                      # اعتبارسنجی: تمیز و متعادل
+        val_idx += list(idx[:200])
         n = n_rare if c in rare else n_common
-        tr_idx += list(idx[200:200 + n])                # آموزش: نامتعادل
+        tr_idx += list(idx[200:200 + n])
 
     y_tr = y[tr_idx].clone()
     bad = rng.choice(len(y_tr), int(noise * len(y_tr)), replace=False)
     shift = torch.from_numpy(rng.integers(1, 10, len(bad)))
-    y_tr[bad] = (y_tr[bad] + shift) % 10                # برچسب غلط
+    y_tr[bad] = (y_tr[bad] + shift) % 10
 
     return (x[tr_idx], y_tr, x[val_idx], y[val_idx],
             test.data.float().view(-1, 784) / 255, test.targets)
@@ -37,7 +37,6 @@ class TeacherEnv(gym.Env):
         self.x, self.y, self.xv, self.yv, self.xt, self.yt = data
         self.n_chunks, self.steps, self.batch, self.lr = n_chunks, steps, batch, lr
         self.action_space = spaces.Discrete(len(ACTIONS))
-        # ۱۰ دقت کلاسی + دقت کل + خطای آموزش + پیشرفت
         self.observation_space = spaces.Box(0.0, 10.0, (13,), np.float32)
 
     def reset(self, seed=None, options=None):
@@ -69,7 +68,6 @@ class TeacherEnv(gym.Env):
             return torch.from_numpy(np.concatenate([half, rest]))
         if action == 0:
             return torch.from_numpy(self.np_random.integers(0, n, self.batch))
-        # آسان/سخت: از بین چند نمونه نامزد، کم‌خطاترین یا پرخطاترین‌ها
         cand = torch.from_numpy(self.np_random.integers(0, n, self.batch * 4))
         with torch.no_grad():
             losses = F.cross_entropy(self.model(self.x[cand]), self.y[cand], reduction="none")
