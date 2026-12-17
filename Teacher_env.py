@@ -1,3 +1,4 @@
+"""محیط «عامل معلم» (نسخه ۲): معلم هم داده را انتخاب می‌کند، هم نرخ یادگیری را."""
 import gymnasium as gym
 import numpy as np
 import torch
@@ -6,7 +7,12 @@ from gymnasium import spaces
 from torch import nn
 from torchvision import datasets
 
-ACTIONS=["random", "easy", "hard", "weak_class"]
+DATA_ACTIONS = ["random", "clean", "weak_clean"]
+LR_ACTIONS = {"lr_down": 1 / 1.5, "lr_keep": 1.0, "lr_up": 1.5}
+LR_MIN, LR_MAX, LR_START = 1e-4, 1e-2, 1e-3
+
+ACTIONS = [f"{d}+{l}" for d in DATA_ACTIONS for l in LR_ACTIONS]
+LR_FACTORS = list(LR_ACTIONS.values())
 
 
 def load_data(noise=0.2, rare=(2, 4, 6), n_common=1000, n_rare=150, seed=0):
@@ -27,22 +33,22 @@ def load_data(noise=0.2, rare=(2, 4, 6), n_common=1000, n_rare=150, seed=0):
     bad = rng.choice(len(y_tr), int(noise * len(y_tr)), replace=False)
     shift = torch.from_numpy(rng.integers(1, 10, len(bad)))
     y_tr[bad] = (y_tr[bad] + shift) % 10
-
     return (x[tr_idx], y_tr, x[val_idx], y[val_idx],
             test.data.float().view(-1, 784) / 255, test.targets)
 
 
 class TeacherEnv(gym.Env):
-    def __init__(self, data, n_chunks=20, steps=10, batch=64, lr=1e-3):
+    def __init__(self, data, n_chunks=20, steps=10, batch=64):
         self.x, self.y, self.xv, self.yv, self.xt, self.yt = data
-        self.n_chunks, self.steps, self.batch, self.lr = n_chunks, steps, batch, lr
+        self.n_chunks, self.steps, self.batch = n_chunks, steps, batch
         self.action_space = spaces.Discrete(len(ACTIONS))
-        self.observation_space = spaces.Box(0.0, 10.0, (13,), np.float32)
+        self.observation_space = spaces.Box(0.0, 10.0, (14,), np.float32)
 
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
         torch.manual_seed(int(self.np_random.integers(1_000_000_000)))
         self.model = nn.Sequential(nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10))
+        self.lr = LR_START
         self.opt = torch.optim.Adam(self.model.parameters(), lr=self.lr)
         self.t, self.loss = 0, 2.3
         self._evaluate()
@@ -55,30 +61,43 @@ class TeacherEnv(gym.Env):
         self.acc = ok.mean().item()
 
     def _obs(self):
-        extra = [self.acc, min(self.loss, 10.0), self.t / self.n_chunks]
+        lr_feat = float(np.log10(self.lr) + 4)
+        extra = [self.acc, min(self.loss, 10.0), self.t / self.n_chunks, lr_feat]
         return np.array([*self.class_acc, *extra], dtype=np.float32)
 
-    def _pick(self, action):
-        n = len(self.y)
-        if action == 3:
-            weak = int(self.class_acc.argmin())
-            pool = torch.where(self.y == weak)[0].numpy()
-            half = self.np_random.choice(pool, self.batch // 2)
-            rest = self.np_random.integers(0, n, self.batch - len(half))
-            return torch.from_numpy(np.concatenate([half, rest]))
-        if action == 0:
-            return torch.from_numpy(self.np_random.integers(0, n, self.batch))
-        cand = torch.from_numpy(self.np_random.integers(0, n, self.batch * 4))
+    def _clean(self, cand, keep=0.75):
         with torch.no_grad():
             losses = F.cross_entropy(self.model(self.x[cand]), self.y[cand], reduction="none")
-        order = losses.argsort(descending=(action == 2))
-        return cand[order[:self.batch]]
+        order = losses.argsort()
+        kept = cand[order[: int(len(cand) * keep)]]
+        pick = self.np_random.choice(len(kept), self.batch, replace=False)
+        return kept[torch.from_numpy(pick)]
+
+    def _pick(self, data_action):
+        n = len(self.y)
+        if data_action == 0:
+            return torch.from_numpy(self.np_random.integers(0, n, self.batch))
+        if data_action == 1:
+            cand = torch.from_numpy(self.np_random.integers(0, n, self.batch * 4))
+            return self._clean(cand)
+        weak = int(self.class_acc.argmin())
+        pool = torch.where(self.y == weak)[0].numpy()
+        a = torch.from_numpy(self.np_random.choice(pool, self.batch * 2))
+        b = torch.from_numpy(self.np_random.integers(0, n, self.batch * 2))
+        return self._clean(torch.cat([a, b]))
 
     def step(self, action):
+        action = int(action)
+        data_action, lr_action = divmod(action, len(LR_FACTORS))
+
+        self.lr = float(np.clip(self.lr * LR_FACTORS[lr_action], LR_MIN, LR_MAX))
+        for g in self.opt.param_groups:
+            g["lr"] = self.lr
+
         old = self.acc
         total = 0.0
         for _ in range(self.steps):
-            i = self._pick(int(action))
+            i = self._pick(data_action)
             loss = F.cross_entropy(self.model(self.x[i]), self.y[i])
             self.opt.zero_grad()
             loss.backward()
@@ -87,6 +106,7 @@ class TeacherEnv(gym.Env):
         self.loss = total / self.steps
         self.t += 1
         self._evaluate()
+
         done = self.t >= self.n_chunks
         reward = (self.acc - old) * 10
         info = {}
