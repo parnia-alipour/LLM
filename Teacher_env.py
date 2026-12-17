@@ -1,4 +1,4 @@
-"""محیط «عامل معلم» (نسخه ۲): معلم هم داده را انتخاب می‌کند، هم نرخ یادگیری را."""
+# I GOT THIS FROM AI
 import gymnasium as gym
 import numpy as np
 import torch
