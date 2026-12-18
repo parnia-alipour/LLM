@@ -15,7 +15,7 @@ ACTIONS = [f"{d}+{l}" for d in DATA_ACTIONS for l in LR_ACTIONS]
 LR_FACTORS = list(LR_ACTIONS.values())
 
 
-def load_data(noise=0.2, rare=(2, 4, 6), n_common=1000, n_rare=150, seed=0):
+def load_data(noise=0.0, rare=(2, 4, 6), n_common=1000, n_rare=150, seed=0):
     rng = np.random.default_rng(seed)
     train = datasets.FashionMNIST("data", train=True, download=True)
     test = datasets.FashionMNIST("data", train=False, download=True)
@@ -33,24 +33,34 @@ def load_data(noise=0.2, rare=(2, 4, 6), n_common=1000, n_rare=150, seed=0):
     bad = rng.choice(len(y_tr), int(noise * len(y_tr)), replace=False)
     shift = torch.from_numpy(rng.integers(1, 10, len(bad)))
     y_tr[bad] = (y_tr[bad] + shift) % 10
+
     return (x[tr_idx], y_tr, x[val_idx], y[val_idx],
             test.data.float().view(-1, 784) / 255, test.targets)
 
 
 class TeacherEnv(gym.Env):
-    def __init__(self, data, n_chunks=20, steps=10, batch=64):
-        self.x, self.y, self.xv, self.yv, self.xt, self.yt = data
+    def __init__(self, data, n_chunks=20, steps=10, batch=64, noise_levels=(0.0, 0.2, 0.4)):
+        self.x, self.y_clean, self.xv, self.yv, self.xt, self.yt = data
+        self.y = self.y_clean
+        self.noise_levels = noise_levels
         self.n_chunks, self.steps, self.batch = n_chunks, steps, batch
         self.action_space = spaces.Discrete(len(ACTIONS))
-        self.observation_space = spaces.Box(0.0, 10.0, (14,), np.float32)
+        self.observation_space = spaces.Box(-10.0, 10.0, (17,), np.float32)
 
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
         torch.manual_seed(int(self.np_random.integers(1_000_000_000)))
+        self.noise = float(self.np_random.choice(self.noise_levels))
+        self.y = self.y_clean.clone()
+        bad = self.np_random.choice(len(self.y), int(self.noise * len(self.y)), replace=False)
+        shift = torch.from_numpy(self.np_random.integers(1, 10, len(bad)))
+        self.y[bad] = (self.y[bad] + shift) % 10
         self.model = nn.Sequential(nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10))
         self.lr = LR_START
         self.opt = torch.optim.Adam(self.model.parameters(), lr=self.lr)
         self.t, self.loss = 0, 2.3
+        self.acc_delta, self.loss_delta = 0.0, 0.0
+        self.probe = torch.from_numpy(self.np_random.choice(len(self.y), 500, replace=False))
         self._evaluate()
         return self._obs(), {}
 
@@ -59,10 +69,13 @@ class TeacherEnv(gym.Env):
         ok = (self.model(self.xv).argmax(1) == self.yv).float()
         self.class_acc = np.array([ok[self.yv == c].mean().item() for c in range(10)])
         self.acc = ok.mean().item()
+        p = self.probe
+        self.probe_acc = (self.model(self.x[p]).argmax(1) == self.y[p]).float().mean().item()
 
     def _obs(self):
         lr_feat = float(np.log10(self.lr) + 4)
-        extra = [self.acc, min(self.loss, 10.0), self.t / self.n_chunks, lr_feat]
+        extra = [self.acc, min(self.loss, 10.0), self.t / self.n_chunks, lr_feat,
+                 self.acc_delta * 10, float(np.clip(self.loss_delta, -10, 10)), self.probe_acc]
         return np.array([*self.class_acc, *extra], dtype=np.float32)
 
     def _clean(self, cand, keep=0.75):
@@ -75,12 +88,12 @@ class TeacherEnv(gym.Env):
 
     def _pick(self, data_action):
         n = len(self.y)
-        if data_action == 0:
+        if data_action == 0:                            # random
             return torch.from_numpy(self.np_random.integers(0, n, self.batch))
-        if data_action == 1:
+        if data_action == 1:                            # clean
             cand = torch.from_numpy(self.np_random.integers(0, n, self.batch * 4))
             return self._clean(cand)
-        weak = int(self.class_acc.argmin())
+        weak = int(self.class_acc.argmin())             # weak_clean
         pool = torch.where(self.y == weak)[0].numpy()
         a = torch.from_numpy(self.np_random.choice(pool, self.batch * 2))
         b = torch.from_numpy(self.np_random.integers(0, n, self.batch * 2))
@@ -94,7 +107,7 @@ class TeacherEnv(gym.Env):
         for g in self.opt.param_groups:
             g["lr"] = self.lr
 
-        old = self.acc
+        old, old_loss = self.acc, self.loss
         total = 0.0
         for _ in range(self.steps):
             i = self._pick(data_action)
@@ -106,11 +119,14 @@ class TeacherEnv(gym.Env):
         self.loss = total / self.steps
         self.t += 1
         self._evaluate()
+        self.acc_delta = self.acc - old
+        self.loss_delta = self.loss - old_loss
 
         done = self.t >= self.n_chunks
         reward = (self.acc - old) * 10
         info = {}
         if done:
+            info["noise"] = self.noise
             with torch.no_grad():
                 info["test_acc"] = (self.model(self.xt).argmax(1) == self.yt).float().mean().item()
         return self._obs(), reward, done, False, info
