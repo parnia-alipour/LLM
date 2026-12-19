@@ -13,3 +13,7 @@
 <p align="center">
   <img src="For%20readme/math.svg" width="800" alt="Math"/>
 </p>
+
+<p align="center">
+  <img src="For%20readme/opinion.svg" width="800" alt="Opinion"/>
+</p>
