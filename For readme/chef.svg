@@ -1,0 +1,149 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Chef" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <!-- rainbow that slowly rotates = holographic shimmer -->
+    <linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="80" y1="60" x2="720" y2="540">
+      <stop offset="0%" stop-color="#ff3b6b"/>
+      <stop offset="17%" stop-color="#ff9f1c"/>
+      <stop offset="33%" stop-color="#ffee32"/>
+      <stop offset="50%" stop-color="#2de28b"/>
+      <stop offset="67%" stop-color="#2ec4ff"/>
+      <stop offset="83%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ff3b6b"/>
+      <animateTransform attributeName="gradientTransform" type="rotate" from="0 400 300" to="360 400 300" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="#0d1117"/>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="2s" begin="0s" fill="freeze"/>
+
+    <!-- dim base line -->
+    <ellipse cx="400" cy="300" rx="320" ry="240" fill="none" stroke="#30363d" stroke-width="3"/>
+
+    <!-- 3 rainbow light streaks running along the line (glow layer) -->
+    <g filter="url(#blur)" fill="none" stroke="url(#rb)" stroke-width="10" stroke-linecap="round">
+      <ellipse cx="400" cy="300" rx="320" ry="240" pathLength="1" stroke-dasharray="0.16 0.84">
+        <animate attributeName="stroke-dashoffset" from="0" to="-1" dur="7s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="400" cy="300" rx="320" ry="240" pathLength="1" stroke-dasharray="0.16 0.84">
+        <animate attributeName="stroke-dashoffset" from="-0.333" to="-1.333" dur="7s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="400" cy="300" rx="320" ry="240" pathLength="1" stroke-dasharray="0.16 0.84">
+        <animate attributeName="stroke-dashoffset" from="-0.666" to="-1.666" dur="7s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- 3 rainbow light streaks (sharp core) -->
+    <g fill="none" stroke="url(#rb)" stroke-width="4" stroke-linecap="round">
+      <ellipse cx="400" cy="300" rx="320" ry="240" pathLength="1" stroke-dasharray="0.16 0.84">
+        <animate attributeName="stroke-dashoffset" from="0" to="-1" dur="7s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="400" cy="300" rx="320" ry="240" pathLength="1" stroke-dasharray="0.16 0.84">
+        <animate attributeName="stroke-dashoffset" from="-0.333" to="-1.333" dur="7s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="400" cy="300" rx="320" ry="240" pathLength="1" stroke-dasharray="0.16 0.84">
+        <animate attributeName="stroke-dashoffset" from="-0.666" to="-1.666" dur="7s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+  </g>
+
+  <!-- text -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="400" y="240" font-size="46" font-weight="700" fill="url(#rb)" opacity="0">
+      Chef
+      <animate attributeName="opacity" from="0" to="1" dur="1.5s" begin="1.5s" fill="freeze"/>
+    </text>
+    <text x="400" y="285" font-size="18" font-weight="400" fill="#c9d1d9" opacity="0">
+      You ask for a recipe from the data it learned
+      <animate attributeName="opacity" from="0" to="1" dur="1.5s" begin="2.3s" fill="freeze"/>
+    </text>
+    <text x="400" y="315" font-size="18" font-weight="400" fill="#c9d1d9" opacity="0">
+      It tells you how to cook it
+      <animate attributeName="opacity" from="0" to="1" dur="1.5s" begin="2.9s" fill="freeze"/>
+    </text>
+    <text x="400" y="366" font-size="14" font-weight="400" fill="#8b949e" opacity="0">
+      The stuff I used in the project to write it and build my project:
+      <animate attributeName="opacity" from="0" to="1" dur="1.5s" begin="3.6s" fill="freeze"/>
+    </text>
+    <text x="400" y="397" font-size="17" font-weight="700" fill="#ffd27a" opacity="0">
+      SFT
+      <animate attributeName="opacity" from="0" to="1" dur="1.5s" begin="4.2s" fill="freeze"/>
+    </text>
+    <text x="400" y="423" font-size="15" font-weight="400" fill="#c9d1d9" opacity="0">
+      Unsloth
+      <animate attributeName="opacity" from="0" to="1" dur="1.5s" begin="4.7s" fill="freeze"/>
+    </text>
+  </g>
+
+  <!-- sticker: chef hat (top left) - white + pink -->
+  <g transform="translate(100 105)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="1s" begin="2.5s" fill="freeze"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="4s" repeatCount="indefinite"/>
+      <g transform="rotate(-12)">
+        <circle cx="-17" cy="-10" r="15" fill="#f5f7fa"/>
+        <circle cx="0" cy="-22" r="18" fill="#ffffff"/>
+        <circle cx="17" cy="-10" r="15" fill="#f5f7fa"/>
+        <rect x="-24" y="-8" width="48" height="30" rx="5" fill="#ffffff"/>
+        <rect x="-24" y="14" width="48" height="14" rx="4" fill="#ff5d8f"/>
+        <path d="M-10 -6 V12 M0 -6 V12 M10 -6 V12" stroke="#d6dbe3" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- sticker: cooking pot with steam (top right) - teal -->
+  <g transform="translate(698 120)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="1s" begin="2.9s" fill="freeze"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="4.5s" repeatCount="indefinite"/>
+      <g fill="none" stroke="#9be8df" stroke-width="3.5" stroke-linecap="round">
+        <path d="M-14 -22 q-7 -10 0 -20 q7 -10 0 -20" opacity="0">
+          <animate attributeName="opacity" values="0;0.9;0" dur="2.6s" begin="0s" repeatCount="indefinite"/>
+        </path>
+        <path d="M0 -22 q-7 -10 0 -20 q7 -10 0 -20" opacity="0">
+          <animate attributeName="opacity" values="0;0.9;0" dur="2.6s" begin="0.8s" repeatCount="indefinite"/>
+        </path>
+        <path d="M14 -22 q-7 -10 0 -20 q7 -10 0 -20" opacity="0">
+          <animate attributeName="opacity" values="0;0.9;0" dur="2.6s" begin="1.6s" repeatCount="indefinite"/>
+        </path>
+      </g>
+      <rect x="-42" y="-2" width="14" height="8" rx="4" fill="#178f84"/>
+      <rect x="28" y="-2" width="14" height="8" rx="4" fill="#178f84"/>
+      <rect x="-30" y="-6" width="60" height="42" rx="9" fill="#2ec4b6"/>
+      <rect x="-34" y="-14" width="68" height="10" rx="5" fill="#1fa89b"/>
+      <circle cx="0" cy="-17" r="4" fill="#178f84"/>
+      <rect x="-22" y="6" width="9" height="22" rx="4.5" fill="#ffffff" fill-opacity="0.3"/>
+    </g>
+  </g>
+
+  <!-- sticker: frying pan with egg (bottom left) - dark + yellow -->
+  <g transform="translate(125 490)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="1s" begin="3.3s" fill="freeze"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="5s" repeatCount="indefinite"/>
+      <g transform="rotate(-14)">
+        <rect x="-82" y="-6" width="52" height="12" rx="6" fill="#6e7681"/>
+        <circle r="36" fill="#2d333b" stroke="#6e7681" stroke-width="4"/>
+        <path d="M-16 -4 C-22 -18 -2 -26 10 -20 C24 -16 26 0 16 8 C8 16 -8 14 -14 8 C-18 4 -17 0 -16 -4 Z" fill="#ffffff"/>
+        <circle cx="2" cy="-4" r="10" fill="#ffc300"/>
+        <circle cx="-1" cy="-7" r="3" fill="#ffe680"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- sticker: tomato (bottom right) - red + green -->
+  <g transform="translate(690 495)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="1s" begin="3.7s" fill="freeze"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-7;7;-7" dur="3.2s" repeatCount="indefinite"/>
+      <circle r="32" fill="#ff4d4d"/>
+      <ellipse cx="-11" cy="-10" rx="8" ry="5" fill="#ffffff" fill-opacity="0.38" transform="rotate(-35 -11 -10)"/>
+      <path d="M0 -26 L-9 -20 L-21 -25 L-10 -14 L-15 -6 L0 -12 L15 -6 L10 -14 L21 -25 L9 -20 Z" fill="#2fbf71"/>
+      <path d="M0 -26 V-36" stroke="#2fbf71" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkNTE5ZDJmYS00M2Q0LTQ1YzEtYjNkYS0yODNkNWU2NDkzNTMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGjU4AcV/z+aDCMh9BkuIBkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1YWUxOTNmZC01NWU2LTQyMTItYjc5Mi01N2JlODk4NDkyNzVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNofGS9fLHWzg3+0ZowNZDDVgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg5zK6lR5kTdmjBqTQ0V5eWHmmRjtZ8Li2+U5WFs6t9s+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaN/pBz1BSUBh6dt3IIqnJx8AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFGYIdPwOQGfYwVRQdoaAAH7dXsCMtZJi1g1+ZMwoXcYZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR/GZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQ1MTlkMmZhLTQzZDQtNDVjMS1iM2RhLTI4M2Q1ZTY0OTM1My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjllNWRiNjAzLWQ0MmMtNDhhNy1iYjhmLWQ5ODViNzFmOTJjMXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDnMrqVHmRN2aMGpNDRXl5YeaZGO1nwuLb5TlYWzq32z6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggbOatoX94Zf7bbCtruXzSKP45zWdkwShcqnoBPqLYp+SiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggO/IdH3YlCAr1R+RBgVzexLb8v97atLoWNatAB/+/ik50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPiXYhR0rRiKJnKP5TdivihLLtH1+gR5J++JuauSFkSn/QWRUPa/8aXQDv/jl9ubW134GPDDKQF46wfbxUjdDzc=</c2pa:manifest></metadata></svg>
