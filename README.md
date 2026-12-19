@@ -9,3 +9,7 @@
 <p align="center">
   <img src="For%20readme/doctor.svg" width="800" alt="Doctor"/>
 </p>
+
+<p align="center">
+  <img src="For%20readme/math.svg" width="800" alt="Math"/>
+</p>
