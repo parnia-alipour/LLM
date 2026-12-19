@@ -17,3 +17,7 @@
 <p align="center">
   <img src="For%20readme/opinion.svg" width="800" alt="Opinion"/>
 </p>
+
+<p align="center">
+  <img src="For%20readme/teacher-student.svg" width="800" alt="Teacher and Student"/>
+</p>
