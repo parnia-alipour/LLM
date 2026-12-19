@@ -1,0 +1,136 @@
+<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Opinion" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <!-- rainbow that slowly rotates = holographic shimmer -->
+    <linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="80" y1="60" x2="720" y2="540">
+      <stop offset="0%" stop-color="#ff3b6b"/>
+      <stop offset="17%" stop-color="#ff9f1c"/>
+      <stop offset="33%" stop-color="#ffee32"/>
+      <stop offset="50%" stop-color="#2de28b"/>
+      <stop offset="67%" stop-color="#2ec4ff"/>
+      <stop offset="83%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ff3b6b"/>
+      <animateTransform attributeName="gradientTransform" type="rotate" from="0 400 300" to="360 400 300" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="#0d1117"/>
+
+  <g opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="2s" begin="0s" fill="freeze"/>
+
+    <!-- dim base line -->
+    <ellipse cx="400" cy="300" rx="320" ry="240" fill="none" stroke="#30363d" stroke-width="3"/>
+
+    <!-- 3 rainbow light streaks running along the line (glow layer) -->
+    <g filter="url(#blur)" fill="none" stroke="url(#rb)" stroke-width="10" stroke-linecap="round">
+      <ellipse cx="400" cy="300" rx="320" ry="240" pathLength="1" stroke-dasharray="0.16 0.84">
+        <animate attributeName="stroke-dashoffset" from="0" to="-1" dur="7s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="400" cy="300" rx="320" ry="240" pathLength="1" stroke-dasharray="0.16 0.84">
+        <animate attributeName="stroke-dashoffset" from="-0.333" to="-1.333" dur="7s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="400" cy="300" rx="320" ry="240" pathLength="1" stroke-dasharray="0.16 0.84">
+        <animate attributeName="stroke-dashoffset" from="-0.666" to="-1.666" dur="7s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- 3 rainbow light streaks (sharp core) -->
+    <g fill="none" stroke="url(#rb)" stroke-width="4" stroke-linecap="round">
+      <ellipse cx="400" cy="300" rx="320" ry="240" pathLength="1" stroke-dasharray="0.16 0.84">
+        <animate attributeName="stroke-dashoffset" from="0" to="-1" dur="7s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="400" cy="300" rx="320" ry="240" pathLength="1" stroke-dasharray="0.16 0.84">
+        <animate attributeName="stroke-dashoffset" from="-0.333" to="-1.333" dur="7s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="400" cy="300" rx="320" ry="240" pathLength="1" stroke-dasharray="0.16 0.84">
+        <animate attributeName="stroke-dashoffset" from="-0.666" to="-1.666" dur="7s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+  </g>
+
+  <!-- text -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="400" y="240" font-size="46" font-weight="700" fill="url(#rb)" opacity="0">
+      Opinion
+      <animate attributeName="opacity" from="0" to="1" dur="1.5s" begin="1.5s" fill="freeze"/>
+    </text>
+    <text x="400" y="285" font-size="18" font-weight="400" fill="#c9d1d9" opacity="0">
+      You give it a comment
+      <animate attributeName="opacity" from="0" to="1" dur="1.5s" begin="2.3s" fill="freeze"/>
+    </text>
+    <text x="400" y="315" font-size="18" font-weight="400" fill="#c9d1d9" opacity="0">
+      It tells you if the comment is toxic or clean
+      <animate attributeName="opacity" from="0" to="1" dur="1.5s" begin="2.9s" fill="freeze"/>
+    </text>
+    <text x="400" y="366" font-size="14" font-weight="400" fill="#8b949e" opacity="0">
+      The stuff I used in the project to write it and build my project:
+      <animate attributeName="opacity" from="0" to="1" dur="1.5s" begin="3.6s" fill="freeze"/>
+    </text>
+    <text x="400" y="397" font-size="17" font-weight="700" fill="#ffd27a" opacity="0">
+      DPO
+      <animate attributeName="opacity" from="0" to="1" dur="1.5s" begin="4.2s" fill="freeze"/>
+    </text>
+    <text x="400" y="423" font-size="15" font-weight="400" fill="#c9d1d9" opacity="0">
+      Qwen2.5-1.5B · Unsloth · QLoRA (LoRA + 4-bit quantization)
+      <animate attributeName="opacity" from="0" to="1" dur="1.5s" begin="4.7s" fill="freeze"/>
+    </text>
+  </g>
+
+  <!-- sticker: happy speech bubble = clean (top left) - emerald -->
+  <g transform="translate(100 108)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="1s" begin="2.5s" fill="freeze"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="4s" repeatCount="indefinite"/>
+      <g transform="rotate(-8)">
+        <rect x="-32" y="-26" width="64" height="46" rx="15" fill="#34d399"/>
+        <path d="M-14 17 L-24 36 L4 17 Z" fill="#34d399"/>
+        <circle cx="-10" cy="-8" r="4" fill="#052e22"/>
+        <circle cx="10" cy="-8" r="4" fill="#052e22"/>
+        <path d="M-12 4 Q0 16 12 4" fill="none" stroke="#052e22" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- sticker: angry speech bubble = toxic (top right) - rose -->
+  <g transform="translate(698 118)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="1s" begin="2.9s" fill="freeze"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="4.5s" repeatCount="indefinite"/>
+      <g transform="rotate(8)">
+        <rect x="-32" y="-26" width="64" height="46" rx="15" fill="#f43f5e"/>
+        <path d="M14 17 L24 36 L-4 17 Z" fill="#f43f5e"/>
+        <path d="M-18 -17 L-5 -11 M18 -17 L5 -11" stroke="#3b0613" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="-10" cy="-5" r="3.8" fill="#3b0613"/>
+        <circle cx="10" cy="-5" r="3.8" fill="#3b0613"/>
+        <path d="M-10 11 Q0 2 10 11" fill="none" stroke="#3b0613" stroke-width="3.5" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- sticker: shield with check (bottom left) - blue -->
+  <g transform="translate(110 495)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="1s" begin="3.3s" fill="freeze"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -8;0 0" dur="5s" repeatCount="indefinite"/>
+      <path d="M0 -34 L28 -24 V2 C28 20 14 30 0 36 C-14 30 -28 20 -28 2 V-24 Z" fill="#60a5fa" fill-opacity="0.2" stroke="#60a5fa" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M-12 2 L-3 12 L14 -8" fill="none" stroke="#bfdbfe" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"
+            pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
+        <animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.5;1" dur="3s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+
+  <!-- sticker: magnifier over text (bottom right) - violet -->
+  <g transform="translate(685 488)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" dur="1s" begin="3.7s" fill="freeze"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-8;8;-8" dur="3.4s" repeatCount="indefinite"/>
+      <circle cx="-6" cy="-6" r="22" fill="#c084fc" fill-opacity="0.15" stroke="#c084fc" stroke-width="5.5"/>
+      <path d="M-18 -11 H6 M-18 -1 H0" stroke="#e9d5ff" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M11 11 L32 32" stroke="#c084fc" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5ODcxODBiZS03MmY4LTQ0OTAtYmQ3MC00NjBmYTk4OGI2NDAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaPjNuJb4Ds+ZU6kWfDheQLQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3M2UzMjM2NC00NGVhLTQyYTItOTY3YS0xNDc2ODlhYWVmODJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoCZB5Y9LFPLCwkjURxlyd9AAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggZlm7tniwVFbvnIRZoEjz3hmhivN9aAQjg70nyswX9YCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaOQgphbOYqonZ8uv5a3lcpkAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDn1NtCb8rYjBiD0JKr4pJXqfYpM8jfrLoje+ncNAyq2ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GR2KZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjk4NzE4MGJlLTcyZjgtNDQ5MC1iZDcwLTQ2MGZhOTg4YjY0MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmIzNTcwMDNlLTU2ZDUtNDliYi05NDQ0LTJiOWEzOWFmMjM5MXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBmWbu2eLBUVu+chFmgSPPeGaGK831oBCODvSfKzBf1gKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+KmKgGw3wlZNLHLGfC7BKCDxp8+I5i3dlz6b1kQMK4uiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggj8DwFewr7vavKia1Ah0o9d/V3KufRfG0hGbalKd4TJd0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQB/IOcytc6UZaig8lyzkUlrfW9WKnD/rLzdVWrdHZx8yucNgbHxob9USAOpcbf49u/hfL1XXDBRemfKh9zuUMMc=</c2pa:manifest></metadata></svg>
